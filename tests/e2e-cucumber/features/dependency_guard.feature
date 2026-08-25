@@ -25,3 +25,11 @@ Feature: System dependency installs preserve ROCm
     Then the CLI refuses instead of removing them
     And it does so before changing anything on the system
     And it lists every ROCm package that would have been removed
+
+  @id:deps-guard-allows-safe-openmpi @requires-os:linux
+  Scenario: 2 - Installing a dependency that does not affect ROCm proceeds normally
+    Given a machine with a registered ROCm runtime
+    And installing OpenMPI would not remove any ROCm packages
+    When the user installs the vLLM engine and approves system changes
+    Then the CLI installs OpenMPI
+    And no ROCm packages are removed
